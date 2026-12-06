@@ -222,12 +222,12 @@ def fotograma(base, i, tiempos, estado, alturas, energias, codigo):
     """Compone un cuadro de simulación con ecuaciones, diagnósticos y fuente."""
     im = base.copy()
     d = ImageDraw.Draw(im)
-    d.text((67,247),f"t = {tiempos[i]:05.2f} s",fill=CLARO,font=fuente(25,mono=True))
-    d.text((1013,247),f"ψ = {np.rad2deg(estado[i,8]):+05.1f}°",
+    d.text((270,247),f"t = {tiempos[i]:05.2f} s",fill=CLARO,font=fuente(25,mono=True))
+    d.text((810,247),f"ψ = {np.rad2deg(estado[i,8]):+05.1f}°",
            fill=ORO,font=fuente(25,mono=True),anchor="ra")
     mecanismo(d,i,tiempos,estado)
     panel_codigo(d,codigo,i)
-    y = 1451 - int(222*np.clip((tiempos[i]-12)/1.0,0,1))
+    y = 1451 - int(166*np.clip((tiempos[i]-12)/1.0,0,1))
     graficas(d,i,tiempos,alturas,energias,y)
     y += 248
     d.line((66,y-17,1014,y-17),fill=LINEA,width=2)
