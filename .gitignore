@@ -1,8 +1,10 @@
 __pycache__/
 .pytest_cache/
 *.mp4
+*.log
+*.out
 dwerk-v010-portada.png
-codex-run.log
+entrega/*.png
 graphify-out/.graphify*
 graphify-out/cache/
 graphify-out/manifest.json

@@ -6,6 +6,4 @@ En 45 segundos se registran 83 entradas en contacto y un ángulo de −33.21° a
 
 Se simuló con Python. Se sintetizó la música para el vídeo y se libera bajo CC0 1.0.
 
-Inspirado en «dwerk??» de @pistoninmotion.
-
 #ReoxLab #Física #Simulación #Python
