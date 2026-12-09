@@ -45,7 +45,6 @@ licencia). Logo v2: `/home/rixuko/logotipo-horizontal-v2-blanco.png`.
 
 ## Origen (solo contexto interno; NUNCA en el vídeo ni en el texto)
 
-Reel de Piston InMotion (@pistoninmotion), Instagram
 DfO8RDpPKtR, 2 nov 2026. El chiste: «dwerk» = dinámica +
 twerk. Dos masas rojas rebotan y se balancean como si el
 mecanismo estuviera perreando. Sin leyenda de crédito.
@@ -129,7 +128,6 @@ GRANDES; música CC0; zonas seguras libres.
 - El título estático inicial («El mecanismo que baila /
   FÍSICA DEL TWERK» ocupando el tercio superior en t=0).
 - El panel de código completo desplazándose al inicio
-  (~12 s de código pasivo).
 - «Simulado con Python» en el pie (ahora en la pastilla bajo
   la cabecera).
 - La franja larga de ecuaciones en la parte inferior (las

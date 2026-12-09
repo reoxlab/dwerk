@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <title>graphify - graphify-out/graph.html</title>
-<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"
         integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
         crossorigin="anonymous"></script>
 <style>
-  :root {
+  root {
     --bg: #0f0f1a; --panel: #1a1a2e; --border: #2a2a4e; --input-border: #3a3a5e;
     --text: #e0e0e0; --text-2: #aaa; --text-3: #ccc; --muted: #555; --count: #666;
     --neighbor-border: #333; --node-label: #ffffff;
@@ -30,9 +30,9 @@
   #info-panel { padding: 14px; border-bottom: 1px solid var(--border); min-height: 140px; }
   #info-panel h3 { font-size: 13px; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
   #info-content { font-size: 13px; color: var(--text-3); line-height: 1.6; }
-  #info-content .field { margin-bottom: 5px; }
-  #info-content .field b { color: var(--text); }
-  #info-content .empty { color: var(--muted); font-style: italic; }
+  #info-content.field { margin-bottom: 5px; }
+  #info-content.field b { color: var(--text); }
+  #info-content.empty { color: var(--muted); font-style: italic; }
   .neighbor-link { display: block; padding: 2px 6px; margin: 2px 0; border-radius: 3px; cursor: pointer; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--neighbor-border); }
   .neighbor-link:hover { background: var(--border); }
   #neighbors-list { max-height: 160px; overflow-y: auto; margin-top: 4px; }
@@ -61,14 +61,14 @@
 <script id="graphify-theme-init">
 // Apply the saved theme before first paint (#3894). No saved choice keeps the
 // historical dark look; "system" follows prefers-color-scheme.
-(function () {
+(function {
   var pref = null;
   try { pref = localStorage.getItem('graphify-theme'); } catch (e) {}
   var t = pref === 'light' ? 'light'
     : pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light'
     : 'dark';
   document.documentElement.setAttribute('data-theme', t);
-})();
+});
 </script>
 </head>
 <body>
@@ -160,7 +160,7 @@ const network = new vis.Network(container, { nodes: nodesDS, edges: edgesDS }, {
 // Theme toggle (#3894): Light / Dark / System, persisted in localStorage.
 const THEME_KEY = 'graphify-theme';
 const themeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-let themeLabelColor = '#ffffff';  // matches the per-node font color set in Python
+let themeLabelColor = '#ffffff'; // matches the per-node font color set in Python
 function themePref() {
   let p = null;
   try { p = localStorage.getItem(THEME_KEY); } catch (e) {}
@@ -181,20 +181,20 @@ function applyTheme(pref) {
   }
 }
 document.querySelectorAll('[data-theme-choice]').forEach(b => {
-  b.addEventListener('click', () => {
+  b.addEventListener('click', => {
     const pref = b.dataset.themeChoice;
     try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
     applyTheme(pref);
   });
 });
 if (themeMQ) {
-  const onSchemeChange = () => { if (themePref() === 'system') applyTheme('system'); };
+  const onSchemeChange = => { if (themePref() === 'system') applyTheme('system'); };
   if (themeMQ.addEventListener) themeMQ.addEventListener('change', onSchemeChange);
   else if (themeMQ.addListener) themeMQ.addListener(onSchemeChange);
 }
 applyTheme(themePref());
 
-network.once('stabilizationIterationsDone', () => {
+network.once('stabilizationIterationsDone', => {
   network.setOptions({ physics: { enabled: false } });
 });
 
@@ -244,7 +244,7 @@ document.addEventListener('click', e => {
   if (el && el.dataset.nid !== undefined) focusNode(el.dataset.nid);
 });
 
-// Sidebar tooltips reuse vis-network's .vis-tooltip style and 100ms tooltipDelay.
+// Sidebar tooltips reuse vis-network's.vis-tooltip style and 100ms tooltipDelay.
 // Names get one only when CSS ellipsis truncates them (the full text is still in
 // the DOM); counts always get one, to say what the number is. Text is set with
 // textContent only (labels are untrusted). Delegated on document so rows rebuilt
@@ -254,8 +254,8 @@ sidebarTip.className = 'vis-tooltip';
 sidebarTip.style.cssText = 'white-space: normal; max-width: 360px; overflow-wrap: break-word;';
 document.body.appendChild(sidebarTip);
 let sidebarTipTimer = null;
-let sidebarTipEl = null;    // element whose text the tooltip shows
-let sidebarTipZone = null;  // element the pointer must leave to hide it
+let sidebarTipEl = null; // element whose text the tooltip shows
+let sidebarTipZone = null; // element the pointer must leave to hide it
 function hideSidebarTip() {
   clearTimeout(sidebarTipTimer);
   sidebarTip.style.visibility = 'hidden';
@@ -263,7 +263,7 @@ function hideSidebarTip() {
   sidebarTipEl = sidebarTipZone = null;
 }
 document.addEventListener('mouseover', e => {
-  const zone = e.target.closest && e.target.closest('.legend-count, .legend-item, .search-item, .neighbor-link');
+  const zone = e.target.closest && e.target.closest('.legend-count,.legend-item,.search-item,.neighbor-link');
   // Anywhere on a legend row except its count (dot, checkbox, gaps, padding)
   // stands for the row's name, so moving within the row never re-triggers it.
   const el = zone && zone.classList.contains('legend-item') ? zone.querySelector('.legend-label') : zone;
@@ -275,7 +275,7 @@ document.addEventListener('mouseover', e => {
   sidebarTipEl = el;
   sidebarTipZone = zone;
   const x = e.clientX, y = e.clientY;
-  sidebarTipTimer = setTimeout(() => {
+  sidebarTipTimer = setTimeout( => {
     sidebarTip.textContent = text;
     sidebarTip.style.left = sidebarTip.style.top = '0px';  // measure at full max-width
     sidebarTip.style.visibility = 'visible';
@@ -296,11 +296,11 @@ network.on('hoverNode', params => {
   hoveredNodeId = params.node;
   container.style.cursor = 'pointer';
 });
-network.on('blurNode', () => {
+network.on('blurNode', => {
   hoveredNodeId = null;
   container.style.cursor = 'default';
 });
-container.addEventListener('click', () => {
+container.addEventListener('click', => {
   if (hoveredNodeId !== null) {
     showInfo(hoveredNodeId);
     network.selectNodes([hoveredNodeId]);
@@ -316,7 +316,7 @@ network.on('click', params => {
 
 const searchInput = document.getElementById('search');
 const searchResults = document.getElementById('search-results');
-searchInput.addEventListener('input', () => {
+searchInput.addEventListener('input', => {
   const q = searchInput.value.toLowerCase().trim();
   searchResults.innerHTML = '';
   if (!q) { searchResults.style.display = 'none'; return; }
@@ -407,7 +407,7 @@ LEGEND.forEach(c => {
 </script>
 <script>
 // Render hyperedges as shaded regions
-const hyperedges = [];
+const hyperedges = ;
 // afterDrawing passes ctx already transformed to network coordinate space.
 // Draw node positions raw — no manual pan/zoom/DPR math needed.
 

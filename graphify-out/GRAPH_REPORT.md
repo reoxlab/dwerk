@@ -1,4 +1,4 @@
-# Graph Report - dwerk  (2026-12-06)
+# Graph Report - dwerk (2026-12-06)
 
 ## Corpus Check
 - 9 files · ~4,447 words
@@ -34,15 +34,15 @@
 10. `ventana_codigo()` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `test_contacto()` --calls--> `contacto()`  [EXTRACTED]
+- `test_contacto()` --calls--> `contacto()` [EXTRACTED]
   tests/test_dwerk.py → modelo.py
-- `test_codigo_completo()` --calls--> `fuente()`  [EXTRACTED]
+- `test_codigo_completo()` --calls--> `fuente()` [EXTRACTED]
   tests/test_dwerk.py → render.py
-- `test_circulo()` --calls--> `pivote()`  [EXTRACTED]
+- `test_circulo()` --calls--> `pivote()` [EXTRACTED]
   tests/test_dwerk.py → modelo.py
-- `test_balance()` --calls--> `dinamica()`  [EXTRACTED]
+- `test_balance()` --calls--> `dinamica()` [EXTRACTED]
   tests/test_dwerk.py → modelo.py
-- `recorrido()` --calls--> `simular()`  [EXTRACTED]
+- `recorrido()` --calls--> `simular()` [EXTRACTED]
   tests/test_dwerk.py → modelo.py
 
 ## Import Cycles

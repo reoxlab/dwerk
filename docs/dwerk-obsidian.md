@@ -1,9 +1,7 @@
----
 tags:
   - reoxlab
   - simulacion
   - dinamica
----
 
 # dwerk v1.0.0
 

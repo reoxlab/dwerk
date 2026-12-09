@@ -1,6 +1,6 @@
 # dwerk v1.1.0
 
-Dos esferas accionadas por una barra circular, con suspensión elástica, contacto hertziano y un péndulo compuesto. Se toman como referencia las ecuaciones y el movimiento descritos para el reel de Piston In Motion DfO8RDpPKtR.
+Dos esferas accionadas por una barra circular, con suspensión elástica, contacto hertziano y un péndulo compuesto. Se toman como referencia las ecuaciones y el movimiento descritos para DfO8RDpPKtR.
 
 Se eligieron un radio impulsor de 0.085 m y una frecuencia angular de 6 rad/s para sostener el movimiento. Se usan esferas de 1 kg y 0.24 m de radio, resortes de 72 N/m y 4 N·m/rad, amortiguamiento de 0.85 N·s/m y una rigidez de contacto de 420 N/m³⁄². Para el péndulo se eligieron 0.95 m, masas de 0.40 y 0.20 kg y amortiguamiento angular de 1.36 s⁻¹. Se obtuvo un intervalo de −33.21° a +28.08° y 83 entradas en contacto en 45 s. El [modelo](docs/modelo.md) documenta el ajuste, las condiciones iniciales y el balance de energía.
 
